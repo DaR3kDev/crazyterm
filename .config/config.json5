@@ -6,5 +6,20 @@
       "<Ctrl-c>": "Quit", // Yet another way to quit
       "<Ctrl-z>": "Suspend" // Suspend the application
     },
+  },
+  "history_days": 30, // days of history kept on disk; 0 turns it off
+  "appearance": {
+    // catppuccin, tokyo-night, gruvbox, nord, dracula, rose-pine, everforest, cyan-verde, terminal
+    "theme": "catppuccin",
+    "border": "rounded", // rounded, plain, double, thick
+    "gap": 1, // space between windows: 0, 1 or 2
+    "transparent": false, // let the terminal background show through
+    // Replace any color of the theme: base, surface, border, muted, text, on_accent,
+    // accent, accent2, green, yellow, red
+    "colors": {
+      // "accent": "#33ccff",
+      // "accent2": "#00ff99",
+    }
   }
 }
+

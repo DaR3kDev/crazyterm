@@ -1,21 +1,35 @@
-use crossterm::event::KeyEvent;
+//! Une la terminal, los eventos y la interfaz.
+
+use std::time::Duration;
+
+use crossterm::event::{KeyEvent, KeyModifiers};
 use ratatui::prelude::Rect;
 use serde::{Deserialize, Serialize};
 use tokio::sync::mpsc;
 use tracing::{debug, info};
 
 use crate::{
-    action::Action,
-    components::{Component, fps::FpsCounter, home::Home},
-    config::Config,
-    tui::{Event, Tui},
+    app::{
+        action::Action,
+        cli::Cli,
+        tui::{Event, Tui},
+    },
+    settings::config::Config,
+    ui::{Component, fps::FpsCounter, home::Home},
 };
+
+pub mod action;
+pub mod cli;
+pub mod errors;
+pub mod logging;
+pub mod tui;
 
 pub struct App {
     config: Config,
     tick_rate: f64,
     frame_rate: f64,
     components: Vec<Box<dyn Component>>,
+    mouse: bool,
     should_quit: bool,
     should_suspend: bool,
     mode: Mode,
@@ -31,15 +45,22 @@ pub enum Mode {
 }
 
 impl App {
-    pub fn new(tick_rate: f64, frame_rate: f64) -> color_eyre::Result<Self> {
+    pub fn new(args: &Cli) -> color_eyre::Result<Self> {
         let (action_tx, action_rx) = mpsc::unbounded_channel();
+        let config = Config::new()?;
+        let refresh = Duration::from_millis(args.refresh_ms);
+        let mut components: Vec<Box<dyn Component>> = vec![Box::new(Home::new(refresh, &config)?)];
+        if args.fps {
+            components.push(Box::new(FpsCounter::default()));
+        }
         Ok(Self {
-            tick_rate,
-            frame_rate,
-            components: vec![Box::new(Home::new()), Box::new(FpsCounter::default())],
+            tick_rate: args.tick_rate,
+            frame_rate: args.frame_rate,
+            components,
+            mouse: !args.no_mouse,
             should_quit: false,
             should_suspend: false,
-            config: Config::new()?,
+            config,
             mode: Mode::Home,
             last_tick_key_events: Vec::new(),
             action_tx,
@@ -49,7 +70,7 @@ impl App {
 
     pub async fn run(&mut self) -> color_eyre::Result<()> {
         let mut tui = Tui::new()?
-            // .mouse(true) // uncomment this line to enable mouse support
+            .mouse(self.mouse)
             .tick_rate(self.tick_rate)
             .frame_rate(self.frame_rate);
         tui.enter()?;
@@ -72,7 +93,6 @@ impl App {
                 tui.suspend()?;
                 action_tx.send(Action::Resume)?;
                 action_tx.send(Action::ClearScreen)?;
-                // tui.mouse(true);
                 tui.enter()?;
             } else if self.should_quit {
                 tui.stop()?;
@@ -105,6 +125,12 @@ impl App {
     }
 
     fn handle_key_event(&mut self, key: KeyEvent) -> color_eyre::Result<()> {
+        // Ctrl shortcuts still work, so Ctrl-C always quits. AltGr arrives as Ctrl+Alt on Windows.
+        let shortcut = key.modifiers.contains(KeyModifiers::CONTROL)
+            && !key.modifiers.contains(KeyModifiers::ALT);
+        if !shortcut && self.components.iter().any(|c| c.captures_input()) {
+            return Ok(());
+        }
         let action_tx = self.action_tx.clone();
         let Some(keymap) = self.config.keybindings.0.get(&self.mode) else {
             return Ok(());
