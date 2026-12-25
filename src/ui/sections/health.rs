@@ -5,7 +5,7 @@ use ratatui::{prelude::*, widgets::*};
 
 use crate::{
     settings::theme::Look,
-    system::health::{Component, Group, Life, State},
+    system::hardware::health::{Component, Group, Life, State},
     ui::widgets::{self, Column, ListState, window},
 };
 

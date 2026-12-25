@@ -2,6 +2,5 @@
 
 pub mod alerts;
 pub mod archive;
-pub mod compare;
 pub mod insights;
-pub mod timeline;
+pub mod recording;

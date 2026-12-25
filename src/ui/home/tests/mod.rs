@@ -11,10 +11,9 @@ use super::*;
 use crate::{
     settings::customize::Item,
     system::{
-        maintenance,
+        care::maintenance,
         model::{DiskInfo, HostInfo, NetworkInfo, ProcessInfo},
-        platform::{Approval, ServiceState},
-        priority::Priority,
+        programs::{priority::Priority, services::ServiceState, startup::Approval},
     },
 };
 

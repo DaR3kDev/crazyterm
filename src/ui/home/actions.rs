@@ -4,12 +4,10 @@ use super::{Home, Input, Tone};
 use crate::{
     settings::customize::Section,
     system::{
-        maintenance::Job,
+        care::{maintenance::Job, optimize::Fix},
         model::ProcessInfo,
         monitor::{Command, KillOutcome, Target},
-        optimize::Fix,
-        platform::ServiceAction,
-        priority::Priority,
+        programs::{priority::Priority, services::ServiceAction},
     },
     ui::sections::{care::Progress, processes::SortBy},
 };

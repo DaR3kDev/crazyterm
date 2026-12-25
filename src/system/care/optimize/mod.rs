@@ -7,13 +7,11 @@ use std::{
     time::{Duration, SystemTime},
 };
 
-use crate::{
+use crate::system::{
     format::{format_bytes, percent},
-    system::{
-        health::{Group, State},
-        model::{Snapshot, usage_by_app},
-        platform::StartupItem,
-    },
+    hardware::health::{Group, State},
+    model::{Snapshot, usage_by_app},
+    programs::startup::StartupItem,
 };
 
 /// Un temporal más reciente podría seguir en uso.

@@ -4,7 +4,7 @@
 use std::{sync::mpsc::Sender, thread, time::Duration};
 
 use crate::system::{
-    gpu::{self, Sensors},
+    hardware::gpu::{self, Sensors},
     monitor::Message,
 };
 

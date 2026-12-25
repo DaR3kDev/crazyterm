@@ -11,7 +11,7 @@ use super::{
         Volume,
     },
 };
-use crate::format::{format_bytes, percent};
+use crate::system::format::{format_bytes, percent};
 
 const HOT_HARD_DISK: i16 = 55;
 

@@ -9,11 +9,11 @@ use crossterm::event::KeyCode;
 use ratatui::{prelude::*, widgets::*};
 
 use crate::{
-    format::format_rate,
     settings::theme::Look,
     system::{
+        format::format_rate,
+        hardware::network::{Connection, Connections, Protocol, Scope, scope, service},
         model::NetworkInfo,
-        network::{Connection, Connections, Protocol, Scope, scope, service},
     },
     ui::widgets::{self, Column, ListState, window},
 };

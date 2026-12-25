@@ -9,7 +9,7 @@ use chrono::{DateTime, Local, TimeDelta};
 
 use crate::system::{
     model::{ProcessInfo, Snapshot},
-    priority::Priority,
+    programs::priority::Priority,
 };
 
 const KEEP: TimeDelta = TimeDelta::minutes(30);

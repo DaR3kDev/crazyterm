@@ -9,8 +9,8 @@ use super::health::{color, life_bar, life_color};
 use crate::{
     settings::theme::Look,
     system::{
-        health::{Component, Life, State},
-        maintenance::{Finding, Job, TASKS, Task},
+        care::maintenance::{Finding, Job, TASKS, Task},
+        hardware::health::{Component, Life, State},
     },
     ui::widgets::{self, Column, ListState, window},
 };

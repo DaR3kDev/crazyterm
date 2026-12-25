@@ -7,8 +7,8 @@ use super::health::color;
 use crate::{
     settings::theme::Look,
     system::{
-        health::State,
-        optimize::{Check, Fix},
+        care::optimize::{Check, Fix},
+        hardware::health::State,
     },
     ui::widgets::{self, Column, ListState, window},
 };

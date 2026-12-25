@@ -12,13 +12,11 @@ use std::{
 use chrono::{DateTime, Local, NaiveDate, TimeDelta};
 use tracing::warn;
 
-use crate::{
+use crate::system::{
     format::{format_bytes, percent},
-    system::{
-        health::{Component, Group, LOW_SPACE_SUMMARY, VERY_HOT},
-        model::{Snapshot, usage_by_app},
-        notify::{Alert, Notifier},
-    },
+    hardware::health::{Component, Group, LOW_SPACE_SUMMARY, VERY_HOT},
+    model::{Snapshot, usage_by_app},
+    notify::{Alert, Notifier},
 };
 
 /// Entre dos avisos del mismo límite.

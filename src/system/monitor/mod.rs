@@ -16,14 +16,21 @@ use std::{
 use sysinfo::MINIMUM_CPU_UPDATE_INTERVAL;
 
 use crate::system::{
-    health,
-    maintenance::{self, Finding, Job},
+    care::{
+        maintenance::{self, Finding, Job},
+        optimize::{self, Fix},
+    },
+    hardware::{
+        health,
+        network::{self, Connections},
+        storage::{self, Scan},
+    },
     model::{HostInfo, Snapshot},
-    network::{self, Connections},
-    optimize::{self, Fix},
-    platform::{self, Service, ServiceAction, StartupItem},
-    startup::{self, Impact},
-    storage::{self, Scan},
+    programs::{
+        services,
+        services::{Service, ServiceAction},
+        startup::{self, Impact, StartupItem},
+    },
 };
 
 mod sampler;
@@ -100,8 +107,8 @@ pub enum Message {
 
 fn inventory() -> Message {
     Message::Inventory {
-        services: platform::services(),
-        startup: platform::startup_items(),
+        services: services::list(),
+        startup: startup::items(),
     }
 }
 
@@ -233,7 +240,7 @@ fn run(
                         ServiceAction::Stop => ("detenido", "detener"),
                         ServiceAction::Restart => ("reiniciado", "reiniciar"),
                     };
-                    platform::control_service(&name, action)
+                    services::control(&name, action)
                         .map(|()| format!("Servicio {name} {done}"))
                         .map_err(|error| format!("No se pudo {verb} {name}: {error}"))
                 });
@@ -274,7 +281,7 @@ fn run(
                     } else {
                         ("arrancará", "activar")
                     };
-                    platform::set_startup(&item.approval, !item.enabled)
+                    startup::set_enabled(&item.approval, !item.enabled)
                         .map(|()| format!("{} {done} al iniciar sesión", item.name))
                         .map_err(|error| format!("No se pudo {verb} {}: {error}", item.name))
                 });

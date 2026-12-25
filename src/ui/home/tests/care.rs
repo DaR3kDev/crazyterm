@@ -5,7 +5,7 @@ use super::*;
 #[test]
 fn maintenance_can_be_noted() {
     let (mut home, _rx) = home();
-    home.health = Some(Ok(crate::system::health::tests::sample()));
+    home.health = Some(Ok(crate::system::hardware::health::tests::sample()));
     press(&mut home, KeyCode::Char('5'));
     render(&mut home, 160, 45);
     // La pasta térmica es la última.

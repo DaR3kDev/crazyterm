@@ -2,7 +2,7 @@
 
 use serde::Deserialize;
 
-use crate::system::gpu::Sensors;
+use crate::system::hardware::gpu::Sensors;
 
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(default)]

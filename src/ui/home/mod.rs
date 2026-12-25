@@ -14,7 +14,7 @@ use crate::{
         alerts::{Alerts, Rule},
         archive::Archive,
         insights::Insights,
-        timeline::Timeline,
+        recording::timeline::Timeline,
     },
     app::action::Action,
     settings::{
@@ -23,19 +23,22 @@ use crate::{
         theme::{AppearanceConfig, Look},
     },
     system::{
-        health::Group,
-        maintenance::{self, Finding, Job, Log},
+        care::{
+            maintenance::{self, Finding, Job, Log},
+            optimize::{self, Check, Fix},
+        },
+        hardware::{health::Group, network::Connections},
         model::Snapshot,
         monitor::{Command, Message, Monitor, Target},
-        network::Connections,
         notify::Alert,
-        optimize::{self, Check, Fix},
-        platform::{Service, ServiceAction, StartupItem},
-        startup::Impact,
+        programs::{
+            services::{Service, ServiceAction},
+            startup::{Impact, StartupItem},
+        },
     },
     ui::{
         Component,
-        customize::CustomizeView,
+        panels::customize::CustomizeView,
         sections::{
             archive::ArchiveView,
             care::{CareView, Jobs, Progress},

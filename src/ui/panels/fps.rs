@@ -8,9 +8,7 @@ use ratatui::{
     widgets::Paragraph,
 };
 
-use super::Component;
-
-use crate::app::action::Action;
+use crate::{app::action::Action, ui::Component};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct FpsCounter {

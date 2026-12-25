@@ -2,7 +2,7 @@
 
 use std::path::Path;
 
-use crate::system::{model::ProcessInfo, platform::StartupItem};
+use crate::system::{model::ProcessInfo, programs::startup::StartupItem};
 
 /// Lo que se abre más tarde ya no es parte del arranque: lo abrió el usuario.
 const STARTUP_SECONDS: u64 = 300;
@@ -172,7 +172,7 @@ mod tests {
     use pretty_assertions::assert_eq;
 
     use super::*;
-    use crate::system::platform::Approval;
+    use crate::system::programs::startup::Approval;
 
     fn item(name: &str, command: &str) -> StartupItem {
         StartupItem {

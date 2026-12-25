@@ -7,12 +7,14 @@ use ratatui::prelude::*;
 
 use crate::ui::widgets::list_title;
 use crate::{
-    format::{format_bytes, format_rate},
     settings::theme::Look,
     system::{
+        format::{format_bytes, format_rate},
         model::{ProcessInfo, Snapshot},
-        platform::{Service, ServiceState, StartupItem},
-        startup::{self, Impact, Level},
+        programs::{
+            services::{Service, ServiceState},
+            startup::{self, Impact, Level, StartupItem},
+        },
     },
     ui::widgets::{self, Column, ListState, window},
 };

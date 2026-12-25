@@ -13,11 +13,11 @@ use crossterm::event::KeyCode;
 use ratatui::{prelude::*, widgets::*};
 
 use crate::{
-    format::{format_bytes, percent},
     settings::theme::Look,
     system::{
+        format::{format_bytes, percent},
+        hardware::storage::{Scan, Tree, explain},
         model::DiskInfo,
-        storage::{Scan, Tree, explain},
     },
     ui::widgets::{self, Column, ListState, window},
 };

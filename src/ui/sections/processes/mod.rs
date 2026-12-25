@@ -7,14 +7,14 @@ use ratatui::{prelude::*, widgets::*};
 
 use super::performance::History;
 use crate::{
-    format::{format_bytes, format_duration, format_rate, percent},
     settings::{
         customize::{Choices, Item, ProcessColumn},
         theme::{Look, Theme},
     },
     system::{
+        format::{format_bytes, format_duration, format_rate, percent},
         model::{ProcessInfo, Snapshot},
-        priority::Priority,
+        programs::priority::Priority,
     },
     ui::widgets::{self, Column, ListState, field, graph, list_title, window},
 };

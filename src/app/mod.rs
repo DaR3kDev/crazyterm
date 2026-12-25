@@ -15,7 +15,7 @@ use crate::{
         tui::{Event, Tui},
     },
     settings::config::Config,
-    ui::{Component, fps::FpsCounter, home::Home},
+    ui::{Component, home::Home, panels::fps::FpsCounter},
 };
 
 pub mod action;

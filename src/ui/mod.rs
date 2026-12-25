@@ -12,9 +12,8 @@ use crate::{
     settings::config::Config,
 };
 
-pub mod customize;
-pub mod fps;
 pub mod home;
+pub mod panels;
 pub mod sections;
 pub mod widgets;
 

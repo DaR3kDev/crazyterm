@@ -10,9 +10,9 @@ use chrono::{DateTime, Local, TimeDelta};
 use serde::{Deserialize, Serialize};
 use tracing::warn;
 
-use crate::{
+use crate::system::{
     format::{format_bytes, percent},
-    system::model::{AppUsage, Snapshot, usage_by_app},
+    model::{AppUsage, Snapshot, usage_by_app},
 };
 
 const MAX_EVENTS: usize = 300;

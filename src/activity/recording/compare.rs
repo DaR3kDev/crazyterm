@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use chrono::{DateTime, Local, TimeDelta};
 
 use crate::{
-    activity::timeline::Timeline,
+    activity::recording::timeline::Timeline,
     system::model::{AppUsage, usage_by_app},
 };
 

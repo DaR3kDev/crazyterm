@@ -17,7 +17,7 @@ use windows::{
 };
 
 use super::Job;
-use crate::system::health::run_windows_program;
+use crate::system::hardware::health::run_windows_program;
 
 const POWERSHELL: &str = r"WindowsPowerShell\v1.0\powershell.exe";
 const SCAN: &str = include_str!("care.ps1");

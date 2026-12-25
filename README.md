@@ -221,18 +221,33 @@ elegido con `t`.
 
 ## Cómo está organizado el código
 
-Cada carpeta de `src` tiene un trabajo, y al lado un archivo con su nombre que lo explica:
+Cada carpeta de `src` se ocupa de una cosa, y su `mod.rs` dice de cuál:
 
-| Carpeta | De qué se ocupa |
-| --- | --- |
-| `app` | Terminal, eventos, opciones de la línea de comandos y registro de errores |
-| `settings` | Configuración, personalización y temas |
-| `system` | Leer el equipo y actuar sobre él; no dibuja nada |
-| `activity` | Grabación, historial, explicaciones, comparaciones y avisos |
-| `ui` | Lo que se ve: piezas comunes en `widgets.rs` y panel de personalizar |
-| `ui/home` | Pantalla principal: teclas, ratón, barras, diálogos y viaje en el tiempo |
-| `ui/sections` | Una por pestaña |
+```text
+src
+├── app            terminal, eventos, opciones de la línea de comandos y errores
+├── settings       configuración y temas
+│   └── customize  secciones, columnas y teclas elegidas por el usuario
+├── system         leer el equipo y actuar sobre él; no dibuja nada
+│   ├── monitor    hilo que toma las muestras y ejecuta las órdenes
+│   ├── hardware   gráfica, discos, red y salud de las piezas
+│   ├── programs   servicios, programas de inicio y prioridades
+│   ├── care       mantenimiento y optimización
+│   └── notify     avisos de Windows
+├── activity       lo que pasa con el tiempo
+│   ├── recording  últimos 30 minutos y comparación de dos momentos
+│   ├── archive    historial en disco
+│   ├── insights   explicaciones de Qué pasó
+│   └── alerts     cuándo avisar
+└── ui             lo que se ve
+    ├── home       pantalla principal: teclas, ratón, barras y diálogos
+    ├── sections   una por pestaña
+    ├── panels     lo que se abre encima, como Personalizar
+    └── widgets    piezas comunes: ventanas, tablas, gráficas y clics
+```
 
-Lo que llama a Windows está en los archivos `win32.rs`, y fuera de Windows se sustituye por una versión
-vacía. Una sección nueva necesita su lectura en `system`, su vista en `ui/sections` y su nombre en `Section`,
-dentro de `settings/customize.rs`.
+Lo que llama a Windows está en un `win32.rs`, y fuera de Windows se sustituye por una versión vacía. Las
+pruebas largas están en el `tests` de cada carpeta.
+
+Para añadir una sección: su lectura va en `system`, su vista en `ui/sections` y su nombre en
+`settings/customize/items.rs`.

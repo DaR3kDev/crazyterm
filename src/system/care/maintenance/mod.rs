@@ -5,8 +5,8 @@ use std::{collections::BTreeMap, fs, path::PathBuf, thread};
 use chrono::{Local, Months, NaiveDate};
 
 use crate::system::{
-    health::{Component, Group, Life, State},
-    optimize::{self, Fix},
+    care::optimize::{self, Fix},
+    hardware::health::{Component, Group, Life, State},
 };
 
 /// Lo que puede hacer la propia aplicación.

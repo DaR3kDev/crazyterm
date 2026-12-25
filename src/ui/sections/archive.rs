@@ -11,8 +11,8 @@ use crate::{
         archive::{AppTotal, Archive, Period, Status, Summary},
         insights::describe_span,
     },
-    format::format_bytes,
     settings::theme::Look,
+    system::format::format_bytes,
     ui::widgets::{self, Column, ListState, window},
 };
 

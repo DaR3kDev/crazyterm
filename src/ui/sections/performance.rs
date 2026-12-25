@@ -7,11 +7,11 @@ use ratatui::{prelude::*, widgets::*};
 
 use crate::ui::widgets::field;
 use crate::{
-    activity::timeline::Timeline,
-    format::{format_bytes, format_duration, format_rate, percent},
+    activity::recording::timeline::Timeline,
     settings::theme::Look,
     system::{
-        gpu::GpuInfo,
+        format::{format_bytes, format_duration, format_rate, percent},
+        hardware::gpu::GpuInfo,
         model::{DiskInfo, HostInfo, NetworkInfo, Snapshot},
     },
     ui::widgets::{self, Click, ListState, gauge, graph, window},

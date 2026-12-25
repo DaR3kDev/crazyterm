@@ -13,9 +13,9 @@ use sysinfo::{
 
 use super::{KillOutcome, Target};
 use crate::system::{
-    gpu,
+    hardware::gpu,
     model::{DiskInfo, HostInfo, NetworkInfo, ProcessInfo, Snapshot},
-    priority::{self, Priority},
+    programs::priority::{self, Priority},
 };
 
 pub(super) struct Sampler {

@@ -5,7 +5,7 @@ use super::*;
 #[test]
 fn health_problems_are_flagged_and_explained() {
     let (mut home, _rx) = home();
-    home.health = Some(Ok(crate::system::health::tests::sample()));
+    home.health = Some(Ok(crate::system::hardware::health::tests::sample()));
     assert!(render(&mut home, 160, 35).contains("9 Equipo ●1"));
     press(&mut home, KeyCode::Char('9'));
     let screen = render(&mut home, 160, 35);
@@ -28,7 +28,7 @@ fn health_problems_are_flagged_and_explained() {
 
 #[test]
 fn performance_shows_the_gpu() {
-    use crate::system::gpu::{GpuInfo, Sensors};
+    use crate::system::hardware::gpu::{GpuInfo, Sensors};
 
     let (mut home, _rx) = home();
     let mut now = snapshot(vec![]);
@@ -91,7 +91,7 @@ fn performance_shows_the_chosen_device() {
 fn storage_opens_folders() {
     use std::sync::{Arc, atomic::Ordering};
 
-    use crate::system::storage::{Folder, Scan, Tree};
+    use crate::system::hardware::storage::{Folder, Scan, Tree};
 
     let (mut home, rx) = home();
     home.section = Section::Storage;
@@ -153,7 +153,7 @@ fn storage_opens_folders() {
 
 #[test]
 fn network_explains_who_talks_to_whom() {
-    use crate::system::network::{Connection, Protocol};
+    use crate::system::hardware::network::{Connection, Protocol};
 
     let (mut home, rx) = home();
     let connection = |app: &str, local: &str, remote: Option<&str>| Connection {
