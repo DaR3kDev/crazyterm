@@ -2,8 +2,7 @@
 
 use std::collections::HashMap;
 
-use super::gpu::GpuInfo;
-use super::priority::Priority;
+use super::{hardware::gpu::GpuInfo, programs::priority::Priority};
 
 /// Datos de un proceso en un instante dado.
 #[derive(Debug, Clone, Default, PartialEq)]

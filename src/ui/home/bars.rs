@@ -7,8 +7,8 @@ use ratatui::prelude::*;
 use super::{Home, Input, Tone};
 use crate::{
     activity::insights::describe_span,
-    format::percent,
     settings::customize::{Item, Section},
+    system::format::percent,
     ui::widgets::{self, Click},
 };
 

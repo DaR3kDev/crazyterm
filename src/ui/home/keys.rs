@@ -7,12 +7,14 @@ use super::{Home, Input, Tone};
 use crate::{
     settings::customize::Section,
     system::{
-        maintenance::{self, Job},
+        care::{
+            maintenance::{self, Job},
+            optimize::Fix,
+        },
+        hardware::storage,
         monitor::Command,
         notify::Alert,
-        optimize::Fix,
-        platform::ServiceAction,
-        storage,
+        programs::services::ServiceAction,
     },
     ui::sections::{care::Progress, storage::Request},
 };

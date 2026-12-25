@@ -8,13 +8,17 @@ use ratatui::{prelude::*, widgets::*};
 
 use crate::{
     activity::{
-        compare::{Comparison, compare},
         insights::{Event, Insights, Kind, describe_span},
-        timeline::Timeline,
+        recording::{
+            compare::{Comparison, compare},
+            timeline::Timeline,
+        },
     },
-    format::{format_bytes, percent},
     settings::theme::Look,
-    system::model::{AppUsage, usage_by_app},
+    system::{
+        format::{format_bytes, percent},
+        model::{AppUsage, usage_by_app},
+    },
     ui::widgets::{self, Click, Column, ListState, gauge, graph, window},
 };
 

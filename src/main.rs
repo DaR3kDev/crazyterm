@@ -4,7 +4,6 @@ use crate::app::{App, cli::Cli};
 
 mod activity;
 mod app;
-mod format;
 mod settings;
 mod system;
 mod ui;
