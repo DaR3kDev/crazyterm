@@ -3,8 +3,10 @@ use pretty_assertions::assert_eq;
 
 use super::*;
 use crate::system::{
-    gpu::{GpuInfo, Sensors},
-    health::State,
+    hardware::{
+        gpu::{GpuInfo, Sensors},
+        health::State,
+    },
     model::{DiskInfo, ProcessInfo},
 };
 

@@ -4,9 +4,11 @@ use ratatui::{prelude::*, widgets::*};
 
 use crate::ui::widgets::field;
 use crate::{
-    format::{format_bytes, format_duration, percent},
     settings::theme::Look,
-    system::model::{HostInfo, Snapshot},
+    system::{
+        format::{format_bytes, format_duration, percent},
+        model::{HostInfo, Snapshot},
+    },
     ui::widgets::{self, gauge, window},
 };
 

@@ -4,7 +4,11 @@ use ratatui::prelude::*;
 
 use super::Home;
 use crate::{
-    system::{maintenance::Job, monitor::Target, optimize::Fix, platform::ServiceAction},
+    system::{
+        care::{maintenance::Job, optimize::Fix},
+        monitor::Target,
+        programs::services::ServiceAction,
+    },
     ui::widgets::dialog,
 };
 
