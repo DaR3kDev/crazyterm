@@ -3,7 +3,7 @@ use std::sync::LazyLock;
 use tracing_error::ErrorLayer;
 use tracing_subscriber::{EnvFilter, fmt, prelude::*};
 
-use crate::config;
+use crate::settings::config;
 
 pub static LOG_ENV: LazyLock<String> =
     LazyLock::new(|| format!("{}_LOG_LEVEL", config::PROJECT_NAME.clone()));

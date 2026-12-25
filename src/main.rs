@@ -1,24 +1,21 @@
 use clap::Parser;
-use cli::Cli;
 
-use crate::app::App;
+use crate::app::{App, cli::Cli};
 
-mod action;
+mod activity;
 mod app;
-mod cli;
-mod components;
-mod config;
-mod errors;
-mod logging;
-mod tui;
+mod format;
+mod settings;
+mod system;
+mod ui;
 
 #[tokio::main]
 async fn main() -> color_eyre::Result<()> {
-    crate::errors::init()?;
-    crate::logging::init()?;
+    crate::app::errors::init()?;
+    crate::app::logging::init()?;
 
     let args = Cli::parse();
-    let mut app = App::new(args.tick_rate, args.frame_rate)?;
+    let mut app = App::new(&args)?;
     app.run().await?;
     Ok(())
 }

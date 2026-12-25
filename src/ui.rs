@@ -1,3 +1,5 @@
+//! Todo lo que se ve en la terminal.
+
 use crossterm::event::{KeyEvent, MouseEvent};
 use ratatui::{
     Frame,
@@ -5,10 +7,16 @@ use ratatui::{
 };
 use tokio::sync::mpsc::UnboundedSender;
 
-use crate::{action::Action, config::Config, tui::Event};
+use crate::{
+    app::{action::Action, tui::Event},
+    settings::config::Config,
+};
 
+pub mod customize;
 pub mod fps;
 pub mod home;
+pub mod sections;
+pub mod widgets;
 
 /// `Component` is a trait that represents a visual and interactive element of the user interface.
 ///
@@ -53,6 +61,11 @@ pub trait Component {
     fn init(&mut self, area: Size) -> color_eyre::Result<()> {
         let _ = area; // to appease clippy
         Ok(())
+    }
+    /// Whether the component is reading text or showing a dialog, so plain keys must reach it
+    /// instead of triggering the global keybindings.
+    fn captures_input(&self) -> bool {
+        false
     }
     /// Handle incoming events and produce actions if necessary.
     ///
