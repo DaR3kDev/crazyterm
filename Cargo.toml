@@ -11,6 +11,7 @@ build = "build.rs"
 
 [dependencies]
 better-panic = "0.3.0"
+chrono = { version = "0.4.46", default-features = false, features = ["std", "clock", "serde"] }
 clap = { version = "4.6.1", features = [
   "derive",
   "cargo",
@@ -34,7 +35,7 @@ serde_json = "1.0.150"
 signal-hook = "0.4.4"
 strip-ansi-escapes = "0.2.1"
 strum = { version = "0.28.0", features = ["derive"] }
-sysinfo = { version = "0.40.5", default-features = false, features = ["system", "user"] }
+sysinfo = { version = "0.40.5", default-features = false, features = ["disk", "network", "system", "user"] }
 tokio = { version = "1.52.3", features = ["full"] }
 tokio-util = "0.7.18"
 tracing = "0.1.44"
@@ -51,3 +52,22 @@ codegen-units = 1
 lto = true
 opt-level = "s"
 strip = true
+
+[target."cfg(windows)".dependencies]
+windows = { version = "0.62", features = [
+  "Wdk_Graphics_Direct3D",
+  "Win32_Graphics_Gdi",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_Networking_WinSock",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_IO",
+  "Win32_System_Ioctl",
+  "Win32_System_Power",
+  "Win32_System_Registry",
+  "Win32_System_Services",
+  "Win32_System_Threading",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
+winreg = "0.56"
