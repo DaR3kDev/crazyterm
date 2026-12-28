@@ -2,6 +2,7 @@ use std::process::{Child, Command as OsCommand, Stdio};
 
 use super::*;
 
+#[cfg(windows)]
 use crate::system::model::ProcessInfo;
 
 /// Un proceso inofensivo que dura lo suficiente para la prueba.

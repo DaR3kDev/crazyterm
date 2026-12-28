@@ -85,7 +85,7 @@ mod imp {
     use super::Alert;
 
     #[derive(Default)]
-    pub struct Tray;
+    pub struct Tray {}
 
     impl Tray {
         pub fn show(&mut self, _alert: &Alert) -> Result<(), String> {

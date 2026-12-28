@@ -19,6 +19,7 @@ const OLD: Duration = Duration::from_secs(7 * 24 * 3600);
 const WORTH_CLEANING: u64 = 500 * 1024 * 1024;
 const MANY_STARTUP: usize = 8;
 
+#[cfg_attr(not(windows), allow(dead_code))]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Plan {
     Saver,
