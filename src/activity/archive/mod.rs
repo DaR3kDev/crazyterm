@@ -369,7 +369,7 @@ impl Archive {
     pub fn summary(&mut self, period: Period, now: DateTime<Local>) -> Summary {
         let mut summary = Summary::default();
         let mut apps: BTreeMap<String, AppHour> = BTreeMap::new();
-        let average = |cpu: f64, recorded: f64| (recorded > 0.0).then(|| cpu / recorded);
+        let average = |cpu: f64, recorded: f64| (recorded > 0.0).then_some(cpu / recorded);
         let dates: Vec<NaiveDate> = match period {
             Period::Day(date) => vec![date],
             Period::Last(days) => (0..days)

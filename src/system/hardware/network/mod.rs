@@ -6,6 +6,7 @@ use std::net::{IpAddr, SocketAddr};
 #[cfg(windows)]
 pub use win32::Meter;
 
+#[cfg_attr(not(windows), allow(dead_code))]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Protocol {
     Tcp,
@@ -94,7 +95,7 @@ pub fn service(port: u16) -> Option<&'static str> {
 
 #[cfg(not(windows))]
 #[derive(Default)]
-pub struct Meter;
+pub struct Meter {}
 
 #[cfg(not(windows))]
 impl Meter {

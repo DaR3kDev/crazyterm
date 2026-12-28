@@ -1,5 +1,6 @@
 //! Prioridad de un proceso: cuánto procesador le da Windows cuando varios lo piden a la vez.
 
+#[cfg_attr(not(windows), allow(dead_code))]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Priority {
     Idle,
